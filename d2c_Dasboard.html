@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D2C | Channel &amp; Product Performance</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#182235;--muted:#68758b;--line:#e6ebf2;--blue:#425bd8;--teal:#159b8a;--purple:#8067c9;--orange:#e99a45;--soft:#eef2ff;--shadow:0 3px 14px rgba(24,34,53,.04)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1440px;margin:auto;padding:30px 34px 42px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}
+.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:10px}
+h1{font-size:clamp(23px,3vw,30px);line-height:1.18;letter-spacing:-.035em;margin:7px 0 6px}
+.sub{color:var(--muted);margin:0;font-size:13px}
+.stamp{background:var(--soft);color:#4055c6;border:1px solid #dfe5ff;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:750;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:15px 17px;margin-bottom:16px}
+.filter{display:flex;flex-direction:column;gap:5px;min-width:170px}
+.filter label{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.06em}
+.filter select{height:38px;border:1px solid #dfe5ee;border-radius:8px;background:#fff;color:var(--ink);padding:0 11px;font:inherit;min-width:170px;outline:none}
+.filter select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(66,91,216,.12)}
+.reset{height:38px;border:1px solid #dfe5ff;border-radius:8px;background:var(--soft);color:#4055c6;font-weight:750;padding:0 15px;cursor:pointer}
+.reset:hover{background:#e3e9ff}
+.empty{display:none;background:#fff7e8;border:1px solid #f3dfb7;color:#805b1d;border-radius:10px;padding:13px 16px;margin:0 0 16px;font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{padding:18px 19px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.klabel{color:var(--muted);font-size:11px;font-weight:750}
+.kvalue{font-size:clamp(20px,2vw,25px);font-weight:780;letter-spacing:-.045em;margin-top:9px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kfoot{font-size:10px;color:#929bad;margin-top:4px}
+.grid{display:grid;grid-template-columns:1.05fr 1.3fr 1fr;gap:16px;margin-bottom:16px}
+.panel{padding:19px 20px;min-width:0}
+.panel h2{font-size:14px;font-weight:760;letter-spacing:-.01em;margin:0 0 4px}
+.hint{font-size:11px;color:var(--muted);margin-bottom:14px}
+.chart{width:100%;height:245px;display:block;overflow:visible}
+.chart.tall{height:280px}
+.axis{font-size:10px;fill:#7d889c}
+.gridline{stroke:#edf0f5;stroke-width:1}
+.insights{padding:18px 20px;margin-bottom:16px}
+.insight-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.insight-head h2{font-size:14px;margin:0}
+.insight-note{font-size:10px;color:var(--muted)}
+.insight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.insight{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfdff;min-width:0}
+.insight-label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
+.insight-text{font-size:12px;line-height:1.5;margin-top:6px;font-weight:650;overflow-wrap:anywhere}
+.tablepanel{padding:19px 20px;overflow-x:auto}
+.tablehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tablehead h2{font-size:14px;margin:0}
+.tablehint{font-size:11px;color:var(--muted);margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;padding:11px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid #f0f2f6}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafbfe}
+.channel{display:flex;align-items:center;gap:9px;font-weight:650}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.footer{color:#929bad;font-size:10px;margin:16px 2px 0;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:1050px){
+ .wrap{padding:25px 22px}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid{grid-template-columns:1fr 1fr}
+ .grid .panel:last-child{grid-column:1/-1}
+ .insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .wrap{padding:19px 12px 28px}
+ .top{display:block;margin-bottom:17px}
+ .stamp{display:inline-block;margin-top:11px}
+ .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px;margin-bottom:13px}
+ .filter{min-width:0}
+ .filter select{width:100%;min-width:0;height:40px;font-size:12px}
+ .reset{grid-column:1/-1;width:100%;height:40px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .kpi{padding:13px 12px}
+ .kvalue{font-size:19px}
+ .kfoot{font-size:10px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:11px;margin-bottom:11px}
+ .grid .panel:last-child{grid-column:auto}
+ .panel{padding:15px 13px}
+ .chart{height:230px}
+ .chart.tall{height:285px}
+ .insights{padding:15px 13px}
+ .insight-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .insight{padding:10px}
+ .insight-text{font-size:11px}
+ .tablepanel{padding:15px 13px;overflow-x:auto}
+ table{min-width:600px}
+ .footer{display:block;line-height:1.8}
+ .footer span{display:block}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div><div class="eyebrow">D2C business intelligence</div><h1>Channel &amp; Product Performance</h1>
+ <p class="sub">Revenue, demand and discount effectiveness · calculated from order-level workbook data</p></div>
+ <div class="stamp" id="recordStamp">Loading source data…</div>
+</header>
+
+<section class="card filters" aria-label="Dashboard filters">
+ <div class="filter"><label for="channelFilter">CHANNEL</label><select id="channelFilter"><option value="">All channels</option></select></div>
+ <div class="filter"><label for="categoryFilter">CATEGORY</label><select id="categoryFilter"><option value="">All categories</option></select></div>
+ <div class="filter"><label for="monthFilter">MONTH</label><select id="monthFilter"><option value="">All months</option></select></div>
+ <button class="reset" id="resetFilters" type="button">↺ Reset filters</button>
+</section>
+<div class="empty" id="emptyMessage" role="status">No data matches the selected filters. Try changing or resetting your filters.</div>
+
+<section class="kpis" id="kpis" aria-label="Key performance indicators"></section>
+
+<section class="grid">
+ <div class="card panel"><h2>Net revenue by channel</h2><div class="hint">Compare sales contribution across channels · INR</div><svg id="channelChart" class="chart" viewBox="0 0 420 250" role="img" aria-label="Net revenue by channel"></svg></div>
+ <div class="card panel"><h2>Top 10 products by net revenue</h2><div class="hint">Highest revenue-generating products · INR</div><svg id="productChart" class="chart tall" viewBox="0 0 520 280" role="img" aria-label="Top products by net revenue"></svg></div>
+ <div class="card panel"><h2>Net revenue by product category</h2><div class="hint">Category contribution to filtered revenue · INR</div><svg id="categoryChart" class="chart" viewBox="0 0 390 250" role="img" aria-label="Net revenue by category"></svg></div>
+</section>
+
+<section class="card insights">
+ <div class="insight-head"><h2>Business insights</h2><span class="insight-note">Automatically updated for current filters</span></div>
+ <div class="insight-grid" id="insightGrid"></div>
+</section>
+
+<section class="grid" style="grid-template-columns:1fr">
+ <div class="card panel"><h2>Monthly net revenue trend</h2><div class="hint">Revenue by order month within the selected data · INR</div><svg id="monthlyChart" class="chart" viewBox="0 0 1100 270" role="img" aria-label="Monthly net revenue trend"></svg></div>
+</section>
+
+<section class="card tablepanel">
+ <div class="tablehead"><div><h2>Channel performance</h2><div class="tablehint">Distinct orders, net revenue, average order value and effective discount</div></div></div>
+ <table><thead><tr><th>Channel</th><th class="num">Orders</th><th class="num">Net revenue</th><th class="num">AOV</th><th class="num">Effective discount</th></tr></thead><tbody id="channelRows"></tbody></table>
+</section>
+
+<div class="footer"><span>Source: supplied workbook · orders, product_catalog and product_pricing</span><span>Net revenue = quantity × MRP × (1 − discount_pct / 100)</span></div>
+</main>
+
+<script>
+/* The only embedded business data is order-level data.
+   Every KPI, chart, table and insight is calculated at runtime from this array. */
+const ORDER_DATA = [{"order_id":"1001","order_date":"2024-11-23","product_name":"Hair Mask","category":"Haircare","quantity":2.0,"channel":"Website","mrp":1047.0,"discount_pct":12.0},{"order_id":"1002","order_date":"2024-10-29","product_name":"Sunscreen SPF50","category":"Skincare","quantity":2.0,"channel":"Amazon","mrp":1442.0,"discount_pct":20.0},{"order_id":"1003","order_date":"2024-04-11","product_name":"Lipstick","category":"Makeup","quantity":4.0,"channel":"App","mrp":955.0,"discount_pct":5.0},{"order_id":"1004","order_date":"2024-12-23","product_name":"Hair Mask","category":"Haircare","quantity":3.0,"channel":"Website","mrp":1047.0,"discount_pct":12.0},{"order_id":"1005","order_date":"2024-07-02","product_name":"Collagen Supplement","category":"Wellness","quantity":4.0,"channel":"Website","mrp":1453.0,"discount_pct":12.0},{"order_id":"1006","order_date":"2024-10-09","product_name":"Ashwagandha","category":"Wellness","quantity":2.0,"channel":"App","mrp":1410.0,"discount_pct":5.0},{"order_id":"1007","order_date":"2024-05-28","product_name":"Face Wash","category":"Skincare","quantity":3.0,"channel":"App","mrp":1215.0,"discount_pct":0.0},{"order_id":"1008","order_date":"2024-07-08","product_name":"Night Cream","category":"Skincare","quantity":2.0,"channel":"App","mrp":1488.0,"discount_pct":5.0},{"order_id":"1009","order_date":"2024-08-24","product_name":"Conditioner","category":"Haircare","quantity":1.0,"channel":"Instagram","mrp":1395.0,"discount_pct":10.0},{"order_id":"1010","order_date":"2024-07-24","product_name":"Vitamin D3","category":"Wellness","quantity":4.0,"channel":"App","mrp":1449.0,"discount_pct":5.0},{"order_id":"1011","order_date":"2024-05-15","product_name":"Ashwagandha","category":"Wellness","quantity":4.0,"channel":"Instagram","mrp":1410.0,"discount_pct":10.0},{"order_id":"1012","order_date":"2024-04-22","product_name":"Vitamin C Serum","category":"Skincare","quantity":1.0,"channel":"WhatsApp","mrp":1813.0,"discount_pct":7.0},{"order_id":"1013","order_date":"2024-11-01","product_name":"Eyeliner","category":"Makeup","quantity":3.0,"channel":"Website","mrp":1426.0,"discount_pct":8.0},{"order_id":"1014","order_date":"2024-12-15","product_name":"Collagen Supplement","category":"Wellness","quantity":3.0,"channel":"Website","mrp":1453.0,"discount_pct":12.0},{"order_id":"1015","order_date":"2024-05-14","product_name":"Moisturizer","category":"Skincare","quantity":5.0,"channel":"Instagram","mrp":1358.0,"discount_pct":8.0},{"order_id":"1016","order_date":"2024-03-23","product_name":"Night Cream","category":"Skincare","quantity":3.0,"channel":"Instagram","mrp":1488.0,"discount_pct":10.0},{"order_id":"1017","order_date":"2024-06-06","product_name":"Vitamin C Serum","category":"Skincare","quantity":4.0,"channel":"App","mrp":1813.0,"discount_pct":5.0},{"order_id":"1018","order_date":"2024-03-06","product_name":"Conditioner","category":"Haircare","quantity":5.0,"channel":"App","mrp":1395.0,"discount_pct":5.0},{"order_id":"1019","order_date":"2024-10-03","product_name":"Probiotic Blend","category":"Wellness","quantity":3.0,"channel":"WhatsApp","mrp":1441.0,"discount_pct":8.0},{"order_id":"1020","order_date":"2024-03-02","product_name":"Collagen Supplement","category":"Wellness","quantity":5.0,"channel":"App","mrp":1453.0,"discount_pct":10.0},{"order_id":"1021","order_date":"2024-01-04","product_name":"Shampoo 250ml","category":"Haircare","quantity":1.0,"channel":"Amazon","mrp":2169.0,"discount_pct":12.0},{"order_id":"1022","order_date":"2024-05-01","product_name":"Hair Oil","category":"Haircare","quantity":2.0,"channel":"Amazon","mrp":777.0,"discount_pct":20.0},{"order_id":"1023","order_date":"2024-08-30","product_name":"Lipstick","category":"Makeup","quantity":1.0,"channel":"Instagram","mrp":955.0,"discount_pct":15.0},{"order_id":"1024","order_date":"2024-08-04","product_name":"Vitamin C Serum","category":"Skincare","quantity":4.0,"channel":"App","mrp":1813.0,"discount_pct":5.0},{"order_id":"1025","order_date":"2024-04-08","product_name":"Scalp Serum","category":"Haircare","quantity":2.0,"channel":"Website","mrp":529.0,"discount_pct":5.0},{"order_id":"1026","order_date":"2024-08-14","product_name":"Vitamin C Serum","category":"Skincare","quantity":5.0,"channel":"App","mrp":1813.0,"discount_pct":5.0},{"order_id":"1027","order_date":"2024-03-26","product_name":"Scalp Serum","category":"Haircare","quantity":1.0,"channel":"WhatsApp","mrp":529.0,"discount_pct":5.0},{"order_id":"1028","order_date":"2024-05-15","product_name":"Probiotic Blend","category":"Wellness","quantity":5.0,"channel":"App","mrp":1441.0,"discount_pct":8.0},{"order_id":"1029","order_date":"2024-04-07","product_name":"Moisturizer","category":"Skincare","quantity":1.0,"channel":"Amazon","mrp":1358.0,"discount_pct":15.0},{"order_id":"1030","order_date":"2024-09-28","product_name":"Sunscreen SPF50","category":"Skincare","quantity":1.0,"channel":"WhatsApp","mrp":1442.0,"discount_pct":8.0},{"order_id":"1031","order_date":"2024-03-02","product_name":"Hair Oil","category":"Haircare","quantity":5.0,"channel":"WhatsApp","mrp":777.0,"discount_pct":5.0},{"order_id":"1032","order_date":"2024-12-02","product_name":"Omega 3","category":"Wellness","quantity":2.0,"channel":"App","mrp":1161.0,"discount_pct":5.0},{"order_id":"1033","order_date":"2024-05-15","product_name":"Foundation","category":"Makeup","quantity":1.0,"channel":"Amazon","mrp":171.0,"discount_pct":22.0},{"order_id":"1034","order_date":"2024-02-21","product_name":"Vitamin D3","category":"Wellness","quantity":3.0,"channel":"Instagram","mrp":1449.0,"discount_pct":10.0},{"order_id":"1035","order_date":"2024-05-25","product_name":"Ashwagandha","category":"Wellness","quantity":5.0,"channel":"Instagram","mrp":1410.0,"discount_pct":10.0},{"order_id":"1036","order_date":"2024-12-05","product_name":"Collagen Supplement","category":"Wellness","quantity":1.0,"channel":"Instagram","mrp":1453.0,"discount_pct":15.0},{"order_id":"1037","order_date":"2024-05-24","product_name":"Conditioner","category":"Haircare","quantity":5.0,"channel":"Website","mrp":1395.0,"discount_pct":8.0},{"order_id":"1038","order_date":"2024-11-20","product_name":"Vitamin C Serum","category":"Skincare","quantity":3.0,"channel":"App","mrp":1813.0,"discount_pct":5.0},{"order_id":"1039","order_date":"2024-08-14","product_name":"Vitamin C Serum","category":"Skincare","quantity":1.0,"channel":"Amazon","mrp":1813.0,"discount_pct":18.0},{"order_id":"1040","order_date":"2024-01-19","product_name":"Scalp Serum","category":"Haircare","quantity":2.0,"channel":"Website","mrp":529.0,"discount_pct":5.0},{"order_id":"1041","order_date":"2024-07-02","product_name":"Moisturizer","category":"Skincare","quantity":5.0,"channel":"Amazon","mrp":1358.0,"discount_pct":15.0},{"order_id":"1042","order_date":"2024-03-20","product_name":"Hair Mask","category":"Haircare","quantity":4.0,"channel":"WhatsApp","mrp":1047.0,"discount_pct":10.0},{"order_id":"1043","order_date":"2024-12-08","product_name":"Vitamin D3","category":"Wellness","quantity":1.0,"channel":"WhatsApp","mrp":1449.0,"discount_pct":8.0},{"order_id":"1044","order_date":"2024-04-23","product_name":"Omega 3","category":"Wellness","quantity":2.0,"channel":"WhatsApp","mrp":1161.0,"discount_pct":8.0},{"order_id":"1045","order_date":"2024-06-17","product_name":"Omega 3","category":"Wellness","quantity":5.0,"channel":"Instagram","mrp":1161.0,"discount_pct":12.0},{"order_id":"1046","order_date":"2024-01-15","product_name":"Hair Oil","category":"Haircare","quantity":3.0,"channel":"WhatsApp","mrp":777.0,"discount_pct":5.0},{"order_id":"1047","order_date":"2024-06-25","product_name":"Eyeliner","category":"Makeup","quantity":5.0,"channel":"App","mrp":1426.0,"discount_pct":5.0},{"order_id":"1048","order_date":"2024-05-10","product_name":"Night Cream","category":"Skincare","quantity":5.0,"channel":"Instagram","mrp":1488.0,"discount_pct":10.0},{"order_id":"1049","order_date":"2024-08-08","product_name":"Collagen Supplement","category":"Wellness","quantity":3.0,"channel":"Instagram","mrp":1453.0,"discount_pct":15.0},{"order_id":"1050","order_date":"2024-07-25","product_name":"Hair Mask","category":"Haircare","quantity":4.0,"channel":"App","mrp":1047.0,"discount_pct":10.0}];
+let ACTIVE_DATA = ORDER_DATA.slice();
+
+const COLORS = ['#425bd8','#159b8a','#8067c9','#e99a45','#4b9bc8','#d46a91'];
+const inr = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt = value => inr.format(Number(value)||0);
+const compact = value => '₹' + (Number(value)/1000).toLocaleString('en-IN',{maximumFractionDigits:1}) + 'k';
+const sum = (rows,fn) => rows.reduce((total,row)=>total+fn(row),0);
+const netRevenue = row => row.quantity * row.mrp * (1-row.discount_pct/100);
+const grossValue = row => row.quantity * row.mrp;
+const escapeHTML = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const monthLabel = month => {
+ const [year,monthNum]=month.split('-').map(Number);
+ return new Date(year,monthNum-1,1).toLocaleString('en-IN',{month:'short',year:'numeric'});
+};
+
+function aggregateBy(key, rows=ACTIVE_DATA) {
+ const groups=new Map();
+ rows.forEach(row=>{
+  const value=row[key];
+  if(!groups.has(value)) groups.set(value,[]);
+  groups.get(value).push(row);
+ });
+ return [...groups.entries()].map(([name,groupRows])=>{
+  const revenue=sum(groupRows,netRevenue);
+  const gross=sum(groupRows,grossValue);
+  const orders=new Set(groupRows.map(row=>row.order_id)).size;
+  return {name,rows:groupRows,revenue,gross,orders,units:sum(groupRows,row=>row.quantity),
+   aov:orders?revenue/orders:0,discount:gross?(1-revenue/gross)*100:0};
+ });
+}
+
+function drawKpis() {
+ const revenue=sum(ACTIVE_DATA,netRevenue);
+ const gross=sum(ACTIVE_DATA,grossValue);
+ const orders=new Set(ACTIVE_DATA.map(row=>row.order_id)).size;
+ const units=sum(ACTIVE_DATA,row=>row.quantity);
+ const discount=gross?(1-revenue/gross)*100:0;
+ const cards=[
+  ['Net revenue',fmt(revenue),'After channel-specific discounts'],
+  ['Orders',orders.toLocaleString('en-IN'),'Distinct order IDs'],
+  ['Units sold',units.toLocaleString('en-IN'),'Total quantity'],
+  ['Average order value',fmt(orders?revenue/orders:0),'Net revenue ÷ distinct orders'],
+  ['Effective discount',discount.toFixed(2)+'%','Weighted against gross MRP value']
+ ];
+ document.getElementById('kpis').innerHTML=cards.map(card=>
+  `<article class="card kpi"><div class="klabel">${card[0]}</div><div class="kvalue">${card[1]}</div><div class="kfoot">${card[2]}</div></article>`
+ ).join('');
+ document.getElementById('recordStamp').textContent=`${ACTIVE_DATA.length} matching order lines · ${orders} orders`;
+}
+
+function drawHorizontalBars(id,items,labelKey,valueKey,options={}) {
+ const svg=document.getElementById(id),w=options.width||420,h=options.height||250;
+ const left=options.left||125,right=options.right||48,top=8,bottom=20;
+ if(!items.length){svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" class="axis">No matching data</text>';return;}
+ const plotWidth=w-left-right,rowHeight=(h-top-bottom)/items.length;
+ const max=Math.max(...items.map(item=>item[valueKey]),1)*1.15;
+ let markup='';
+ items.forEach((item,index)=>{
+  const y=top+index*rowHeight+rowHeight*.18,barHeight=rowHeight*.58;
+  const barWidth=item[valueKey]/max*plotWidth;
+  markup+=`<text x="${left-9}" y="${y+barHeight*.75}" text-anchor="end" class="axis">${escapeHTML(item[labelKey])}</text>
+   <rect x="${left}" y="${y}" width="${Math.max(1,barWidth)}" height="${barHeight}" rx="5" fill="${COLORS[index%COLORS.length]}" opacity=".94"/>
+   <text x="${Math.min(left+barWidth+7,w-2)}" y="${y+barHeight*.75}" class="axis">${compact(item[valueKey])}</text>`;
+ });
+ svg.innerHTML=markup;
+}
+
+function drawCategories(items) {
+ const svg=document.getElementById('categoryChart');
+ if(!items.length){svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" class="axis">No matching data</text>';return;}
+ const total=sum(items,item=>item.revenue);
+ let markup='';
+ items.forEach((item,index)=>{
+  const y=12+index*56,pct=total?item.revenue/total*100:0;
+  markup+=`<text x="4" y="${y+10}" font-size="11" fill="#596277">${escapeHTML(item.name)}</text>
+   <rect x="4" y="${y+18}" width="270" height="12" rx="6" fill="#eef0f5"/>
+   <rect x="4" y="${y+18}" width="${270*pct/100}" height="12" rx="6" fill="${COLORS[index%COLORS.length]}"/>
+   <text x="282" y="${y+28}" font-size="10" fill="#7c869a">${fmt(item.revenue)}</text>
+   <text x="282" y="${y+42}" font-size="9" fill="#a0a8b7">${pct.toFixed(1)}%</text>`;
+ });
+ svg.innerHTML=markup;
+}
+
+function drawMonthlyTrend() {
+ const monthly=new Map();
+ ACTIVE_DATA.forEach(row=>{
+  const month=row.order_date.slice(0,7);
+  monthly.set(month,(monthly.get(month)||0)+netRevenue(row));
+ });
+ const values=[...monthly.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([month,revenue])=>({month,revenue}));
+ const svg=document.getElementById('monthlyChart');
+ if(!values.length){svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" class="axis">No matching data</text>';return;}
+ const width=1100,height=270,left=58,right=22,top=18,bottom=42,plotWidth=width-left-right,plotHeight=height-top-bottom;
+ const max=Math.max(...values.map(item=>item.revenue),1)*1.15;
+ let markup='';
+ for(let tick=0;tick<4;tick++){
+  const y=top+plotHeight*tick/3,value=max*(1-tick/3);
+  markup+=`<line x1="${left}" y1="${y}" x2="${width-right}" y2="${y}" class="gridline"/>
+   <text x="${left-8}" y="${y+4}" text-anchor="end" class="axis">${compact(value)}</text>`;
+ }
+ const points=values.map((item,index)=>({
+  x:values.length===1?left+plotWidth/2:left+index*plotWidth/(values.length-1),
+  y:top+plotHeight-(item.revenue/max)*plotHeight,item
+ }));
+ markup+=`<polygon points="${left},${top+plotHeight} ${points.map(point=>point.x+','+point.y).join(' ')} ${width-right},${top+plotHeight}" fill="#425bd8" opacity=".08"/>`;
+ markup+=`<polyline points="${points.map(point=>point.x+','+point.y).join(' ')}" fill="none" stroke="#425bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+ points.forEach(point=>{
+  markup+=`<circle cx="${point.x}" cy="${point.y}" r="4" fill="#425bd8" stroke="white" stroke-width="2"/>
+   <text x="${point.x}" y="${height-15}" text-anchor="middle" class="axis">${escapeHTML(monthLabel(point.item.month))}</text>`;
+ });
+ svg.innerHTML=markup;
+}
+
+function drawChannelTable(channels) {
+ document.getElementById('channelRows').innerHTML=channels.map((channel,index)=>`<tr>
+  <td><span class="channel"><span class="dot" style="background:${COLORS[index%COLORS.length]}"></span>${escapeHTML(channel.name)}</span></td>
+  <td class="num">${channel.orders.toLocaleString('en-IN')}</td>
+  <td class="num">${fmt(channel.revenue)}</td>
+  <td class="num">${fmt(channel.aov)}</td>
+  <td class="num">${channel.discount.toFixed(2)}%</td></tr>`).join('');
+}
+
+function drawInsights(channels,products,categories) {
+ const grid=document.getElementById('insightGrid');
+ if(!ACTIVE_DATA.length){grid.innerHTML='<div class="insight">No insights available until matching data is selected.</div>';return;}
+ const totalRevenue=sum(ACTIVE_DATA,netRevenue);
+ const bestChannel=channels[0];
+ const topProduct=products[0];
+ const topCategory=categories[0];
+ const highestDiscount=[...channels].sort((a,b)=>b.discount-a.discount)[0];
+ const channelShare=totalRevenue?bestChannel.revenue/totalRevenue*100:0;
+ const categoryShare=totalRevenue?topCategory.revenue/totalRevenue*100:0;
+ const insights=[
+  ['Leading channel',`${escapeHTML(bestChannel.name)} leads with ${fmt(bestChannel.revenue)} (${channelShare.toFixed(1)}% of filtered revenue).`],
+  ['Top product',`${escapeHTML(topProduct.name)} is the top product at ${fmt(topProduct.revenue)} net revenue.`],
+  ['Leading category',`${escapeHTML(topCategory.name)} contributes ${categoryShare.toFixed(1)}% of filtered net revenue (${fmt(topCategory.revenue)}).`],
+  ['Discount watch',`${escapeHTML(highestDiscount.name)} has the highest effective discount at ${highestDiscount.discount.toFixed(2)}%.`]
+ ];
+ grid.innerHTML=insights.map(([label,description])=>`<article class="insight"><div class="insight-label">${label}</div><div class="insight-text">${description}</div></article>`).join('');
+}
+
+function populateFilters() {
+ const fill=(id,values,format=value=>value)=>{
+  const select=document.getElementById(id);
+  [...new Set(values)].sort().forEach(value=>{
+   const option=document.createElement('option');
+   option.value=value;option.textContent=format(value);select.appendChild(option);
+  });
+ };
+ fill('channelFilter',ORDER_DATA.map(row=>row.channel));
+ fill('categoryFilter',ORDER_DATA.map(row=>row.category));
+ fill('monthFilter',ORDER_DATA.map(row=>row.order_date.slice(0,7)),monthLabel);
+ ['channelFilter','categoryFilter','monthFilter'].forEach(id=>{
+  document.getElementById(id).addEventListener('change',applyFilters);
+ });
+ document.getElementById('resetFilters').addEventListener('click',()=>{
+  ['channelFilter','categoryFilter','monthFilter'].forEach(id=>document.getElementById(id).value='');
+  applyFilters();
+ });
+}
+
+function applyFilters() {
+ const channel=document.getElementById('channelFilter').value;
+ const category=document.getElementById('categoryFilter').value;
+ const month=document.getElementById('monthFilter').value;
+ ACTIVE_DATA=ORDER_DATA.filter(row=>
+  (!channel||row.channel===channel)&&
+  (!category||row.category===category)&&
+  (!month||row.order_date.slice(0,7)===month)
+ );
+ document.getElementById('emptyMessage').style.display=ACTIVE_DATA.length?'none':'block';
+ renderDashboard();
+}
+
+function renderDashboard() {
+ drawKpis();
+ if(!ACTIVE_DATA.length){
+  ['channelChart','productChart','categoryChart','monthlyChart'].forEach(id=>{
+   document.getElementById(id).innerHTML='<text x="50%" y="50%" text-anchor="middle" class="axis">No matching data</text>';
+  });
+  document.getElementById('channelRows').innerHTML='<tr><td colspan="5" style="text-align:center;color:#9a6b24;padding:20px">No data matches the selected filters.</td></tr>';
+  document.getElementById('insightGrid').innerHTML='<div class="insight">No insights available. Change or reset the filters to view business insights.</div>';
+  return;
+ }
+ const channels=aggregateBy('channel').sort((a,b)=>b.revenue-a.revenue);
+ const products=aggregateBy('product_name').sort((a,b)=>b.revenue-a.revenue).slice(0,10);
+ const categories=aggregateBy('category').sort((a,b)=>b.revenue-a.revenue);
+ drawHorizontalBars('channelChart',channels,'name','revenue',{width:420,height:250,left:100,right:48});
+ drawHorizontalBars('productChart',products,'name','revenue',{width:520,height:280,left:150,right:55});
+ drawCategories(categories);
+ drawMonthlyTrend();
+ drawChannelTable(channels);
+ drawInsights(channels,products,categories);
+}
+
+populateFilters();
+renderDashboard();
+</script>
+</body>
+</html>
